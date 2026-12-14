@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> VIP Club PortalSS</title>
+  <!-- Google Fonts: Playfair Display (Luxury Serif) & Inter (Clean UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            noir: {
+              950: '#070709',
+              900: '#0d0d11',
+              850: '#131319',
+              800: '#191922',
+              700: '#262633',
+            },
+            gold: {
+              300: '#f3d98b',
+              400: '#e6be5a',
+              500: '#d4af37',
+              600: '#b59024',
+              700: '#8a6b16',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom Scrollbar for Luxury Noir Aesthetic */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0d11;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262633;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4af37;
+    }
+  </style>
+</head>
+<body class="bg-noir-950 text-zinc-100 font-sans antialiased selection:bg-gold-500 selection:text-noir-950 min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3.5 bg-noir-900/95 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-noir-950 font-serif font-bold text-lg shadow-md shadow-gold-500/20">
+        A
+      </div>
+      <div>
+        <span class="font-serif font-bold tracking-wider text-base text-gold-400">VIP Club</span>
+        <span class="block text-[10px] uppercase tracking-[0.2em] text-zinc-400">Portal</span>
+      </div>
+    </div>
+    <button id="mobileNavToggle" type="button" aria-label="Toggle Menu" class="p-2 rounded-xl bg-noir-800 border border-zinc-700/70 text-gold-400 hover:bg-noir-700 transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-68 bg-noir-900 border-r border-zinc-800/80 transform -translate-x-full lg:translate-x-0 lg:static lg:flex lg:flex-col lg:w-72 transition-transform duration-300 ease-in-out">
+    <!-- Brand Header -->
+    <div class="p-6 border-b border-zinc-800/80 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-700 flex items-center justify-center text-noir-950 font-serif font-bold text-xl shadow-lg shadow-gold-500/20">
+          A
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-lg tracking-wider text-gold-400 leading-tight">AURELIA NOIR</h1>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-zinc-400 mt-0.5">VIP Club &amp; Concierge</p>
+        </div>
+      </div>
+      <button id="closeSidebarBtn" type="button" class="lg:hidden p-1.5 rounded-lg text-zinc-400 hover:text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 px-4 py-6 space-y-2">
+      <button type="button" data-tab="overview" class="nav-tab-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium bg-gold-500/15 text-gold-400 border border-gold-500/30 transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        <span>Executive Overview</span>
+      </button>
+
+      <button type="button" data-tab="clients" class="nav-tab-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-noir-800 border border-transparent transition-all">
+        <div class="flex items-center gap-3.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>VIP Client Directory</span>
+        </div>
+        <span id="navClientBadge" class="px-2 py-0.5 text-xs rounded-full bg-noir-800 text-gold-400 border border-zinc-700/70">0</span>
+      </button>
+
+      <button type="button" data-tab="services" class="nav-tab-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-noir-800 border border-transparent transition-all">
+        <div class="flex items-center gap-3.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg>
+          <span>Extra Services &amp; VIP</span>
+        </div>
+        <span id="navServiceBadge" class="px-2 py-0.5 text-xs rounded-full bg-noir-800 text-gold-400 border border-zinc-700/70">0</span>
+      </button>
+    </nav>
+
+    <!-- Data Management Footer -->
+    <div class="p-4 border-t border-zinc-800/80 space-y-2.5 bg-noir-950/40">
+      <p class="text-[11px] uppercase tracking-wider text-zinc-500 px-2 font-semibold">Vault &amp; Data Controls</p>
+      <button id="exportJsonBtn" type="button" class="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-noir-800 hover:bg-noir-700 text-gold-400 border border-gold-500/25 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        <span>Export JSON Backup</span>
+      </button>
+      <button id="openResetModalBtn" type="button" class="w-full flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-rose-400 hover:bg-rose-950/30 border border-transparent hover:border-rose-500/30 transition">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span>Reset Sample Data</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Sidebar Mobile Overlay -->
+  <div id="sidebarOverlay" class="fixed inset-0 z-30 bg-black/70 backdrop-blur-xs hidden lg:hidden"></div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 xl:p-10 max-w-7xl mx-auto w-full">
+
+    <!-- Top Action Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 mb-8 border-b border-zinc-800/80">
+      <div>
+        <div class="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gold-400 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+          <span>Private Members Concierge</span>
+        </div>
+        <h2 id="pageTitle" class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">
+          Executive Overview
+        </h2>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="quickAddClientBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-noir-800 hover:bg-noir-700 text-zinc-100 border border-zinc-700 hover:border-gold-500/40 transition shadow-sm">
+          <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+          </svg>
+          <span>New VIP Client</span>
+        </button>
+
+        <button id="quickAddServiceBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-noir-950 shadow-lg shadow-gold-500/20 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>Assign Extra Service</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-2xl bg-noir-800 border border-gold-500/40 text-zinc-100 shadow-2xl shadow-black/80 transition-all">
+      <div class="w-7 h-7 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <span id="toastMessage" class="text-xs sm:text-sm font-medium">Action completed.</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: DASHBOARD OVERVIEW                             -->
+    <!-- ========================================================= -->
+    <section id="tab-overview" class="space-y-8">
+      <!-- KPI Stats Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        <!-- Stat 1: Active VIP Clients -->
+        <div class="p-6 rounded-2xl bg-noir-900 border border-zinc-800/90 hover:border-gold-500/40 transition relative overflow-hidden group">
+          <div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-gold-500/5 group-hover:bg-gold-500/10 transition"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Active VIP Clients</span>
+            <div class="w-9 h-9 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </div>
+          </div>
+          <p id="statActiveClients" class="font-serif text-3xl font-bold text-white mt-4">0</p>
+          <p id="statTierBreakdown" class="text-xs text-zinc-400 mt-1.5">0 Black Card &bull; 0 Gold &bull; 0 Silver</p>
+        </div>
+
+        <!-- Stat 2: Pending Extra Services -->
+        <div class="p-6 rounded-2xl bg-noir-900 border border-zinc-800/90 hover:border-gold-500/40 transition relative overflow-hidden group">
+          <div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-amber-500/5 group-hover:bg-amber-500/10 transition"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Pending Extra Services</span>
+            <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+          </div>
+          <p id="statPendingServices" class="font-serif text-3xl font-bold text-white mt-4">0</p>
+          <p id="statInProgressServices" class="text-xs text-amber-400/90 mt-1.5">0 currently in progress</p>
+        </div>
+
+        <!-- Stat 3: Concierge Revenue -->
+        <div class="p-6 rounded-2xl bg-noir-900 border border-zinc-800/90 hover:border-gold-500/40 transition relative overflow-hidden group">
+          <div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-emerald-500/5 group-hover:bg-emerald-500/10 transition"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Extra Service Revenue</span>
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+          </div>
+          <p id="statTotalRevenue" class="font-serif text-3xl font-bold text-gold-400 mt-4">$0</p>
+          <p id="statCompletedRevenue" class="text-xs text-emerald-400/90 mt-1.5">$0 realized from completed</p>
+        </div>
+
+        <!-- Stat 4: Satisfaction Rate -->
+        <div class="p-6 rounded-2xl bg-noir-900 border border-zinc-800/90 hover:border-gold-500/40 transition relative overflow-hidden group">
+          <div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-purple-500/5 group-hover:bg-purple-500/10 transition"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">VIP Satisfaction Rate</span>
+            <div class="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-300 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+              </svg>
+            </div>
+          </div>
+          <p id="statSatisfaction" class="font-serif text-3xl font-bold text-white mt-4">99.4%</p>
+          <p class="text-xs text-zinc-400 mt-1.5">White-glove concierge SLA</p>
+        </div>
+      </div>
+
+      <!-- Recent Activity Split Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Priority Concierge Queue -->
+        <div class="lg:col-span-7 rounded-2xl bg-noir-900 border border-zinc-800/90 p-6">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-white">Priority Concierge Requests</h3>
+              <p class="text-xs text-zinc-400">Upcoming &amp; active extra VIP services</p>
+            </div>
+            <button type="button" data-tab-jump="services" class="text-xs font-semibold text-gold-400 hover:text-gold-300 transition">
+              Manage All &rarr;
+            </button>
+          </div>
+          <div id="overviewServicesList" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Newly Onboarded VIP Members -->
+        <div class="lg:col-span-5 rounded-2xl bg-noir-900 border border-zinc-800/90 p-6">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-white">Recent VIP Members</h3>
+              <p class="text-xs text-zinc-400">Latest club admissions &amp; tiers</p>
+            </div>
+            <button type="button" data-tab-jump="clients" class="text-xs font-semibold text-gold-400 hover:text-gold-300 transition">
+              View Directory &rarr;
+            </button>
+          </div>
+          <div id="overviewClientsList" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: VIP CLIENT DIRECTORY                           -->
+    <!-- ========================================================= -->
+    <section id="tab-clients" class="hidden space-y-6">
+      <!-- Search & Tier Filter Bar -->
+      <div class="p-4 rounded-2xl bg-noir-900 border border-zinc-800/90 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="text"
+            id="clientSearchInput"
+            placeholder="Search VIP clients by name, email, phone, or preference notes..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-noir-950 border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-gold-500 transition"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="clientTierFilter" class="px-3.5 py-2.5 rounded-xl bg-noir-950 border border-zinc-800 text-sm text-zinc-200 focus:outline-none focus:border-gold-500">
+            <option value="ALL">All Membership Tiers</option>
+            <option value="Black Card">Black Card</option>
+            <option value="Gold">Gold Tier</option>
+            <option value="Silver">Silver Tier</option>
+          </select>
+
+          <button id="directoryAddClientBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gold-500 hover:bg-gold-400 text-noir-950 transition">
+            <span>+ Add Client</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Clients Card Grid -->
+      <div id="clientsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: EXTRA SERVICES & REQUESTS MANAGER              -->
+    <!-- ========================================================= -->
+    <section id="tab-services" class="hidden space-y-6">
+      <!-- Filter & Action Toolbar -->
+      <div class="p-4 rounded-2xl bg-noir-900 border border-zinc-800/90 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="text"
+            id="serviceSearchInput"
+            placeholder="Search extra services by client name, package type, or bespoke notes..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-noir-950 border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-gold-500 transition"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="serviceStatusFilter" class="px-3.5 py-2.5 rounded-xl bg-noir-950 border border-zinc-800 text-sm text-zinc-200 focus:outline-none focus:border-gold-500">
+            <option value="ALL">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+
+          <button id="managerAddServiceBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gold-500 hover:bg-gold-400 text-noir-950 transition">
+            <span>+ Log Extra Service</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Services Responsive Table / List -->
+      <div class="rounded-2xl bg-noir-900 border border-zinc-800/90 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-zinc-800 text-[11px] uppercase tracking-wider text-zinc-400 bg-noir-950/60">
+                <th class="py-3.5 px-5 font-semibold">VIP Client</th>
+                <th class="py-3.5 px-5 font-semibold">Extra Concierge Service</th>
+                <th class="py-3.5 px-5 font-semibold">Due Date</th>
+                <th class="py-3.5 px-5 font-semibold">Fee</th>
+                <th class="py-3.5 px-5 font-semibold">Status</th>
+                <th class="py-3.5 px-5 font-semibold text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="servicesTableBody" class="divide-y divide-zinc-800/70 text-sm">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: ADD / EDIT VIP CLIENT                            -->
+  <!-- ========================================================= -->
+  <div id="clientModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
+    <div class="w-full max-w-lg rounded-3xl bg-noir-900 border border-zinc-800 p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-zinc-800">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Member Registry</span>
+          <h3 id="clientModalTitle" class="font-serif text-xl font-bold text-white mt-0.5">Add New VIP Client</h3>
+        </div>
+        <button type="button" id="closeClientModalBtn" class="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-noir-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="clientForm" class="mt-5 space-y-4">
+        <input type="hidden" id="clientIdField" />
+
+        <div>
+          <label for="clientNameInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Full Name *</label>
+          <input type="text" id="clientNameInput" required placeholder="e.g., Julian Vance" class="w-full px-4 py-2.5 rounded-xl bg-noir-950 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="clientEmailInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Email Address *</label>
+            <input type="email" id="clientEmailInput" required placeholder="julian@vancecapital.com" class="w-full px-4 py-2.5 rounded-xl bg-noir-950 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label for="clientPhoneInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Direct Phone / WhatsApp *</label>
+            <input type="text" id="clientPhoneInput" required placeholder="+1 (310) 555-0194" class="w-full px-4 py-2.5 rounded-xl bg-noir-950 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="clientTierInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Membership Tier *</label>
+          <select id="clientTierInput" required class="w-full px-4 py-2.5 rounded-xl bg-noir-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-gold-500">
+            <option value="Black Card">Black Card (Ultra-VIP All-Access)</option>
+            <option value="Gold">Gold Tier (Priority Concierge)</option>
+            <option value="Silver">Silver Tier (Club Member)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="clientNotesInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">VIP Preferences &amp; Concierge Notes</label>
+          <textarea id="clientNotesInput" rows="3" placeholder="Preferred champagne, seating preferences, security requirements, travel habits..." class="w-full px-4 py-2.5 rounded-xl bg-noir-950 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-500 resize-none"></textarea>
+        </div>
+
+        <p id="clientFormError" class="hidden text-xs text-rose-400 font-medium"></p>
+
+        <div class="pt-3 flex items-center justify-end gap-3 border-t border-zinc-800">
+          <button type="button" id="cancelClientModalBtn" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-300 hover:bg-noir-800 transition">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gold-500 hover:bg-gold-400 text-noir-950 shadow-md shadow-gold-500/20 transition">Save VIP Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: ASSIGN / EDIT EXTRA CONCIERGE SERVICE            -->
+  <!-- ========================================================= -->
+  <div id="serviceModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
+    <div class="w-full max-w-lg rounded-3xl bg-noir-900 border border-zinc-800 p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-zinc-800">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Bespoke Concierge</span>
+          <h3 id="serviceModalTitle" class="font-serif text-xl font-bold text-white mt-0.5">Assign Extra Service</h3>
+        </div>
+        <button type="button" id="closeServiceModalBtn" class="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-noir-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="serviceForm" class="mt-5 space-y-4">
+        <input type="hidden" id="serviceIdField" />
+
+        <div>
+          <label for="serviceClientSelect" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Select VIP Client *</label>
+          <select id="serviceClientSelect" required class="w-full px-4 py-2.5 rounded-xl bg-noir-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-gold-500">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <div>
+          <label for="serviceTypeInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Extra Service Category *</label>
+          <select id="serviceTypeInput" required class="w-full px-4 py-2.5 rounded-xl bg-noir-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-gold-500">
+            <option value="Private Lounge Access">Private Lounge Access &amp; Bottle Service</option>
+            <option value="VIP Event Hosting">VIP Event Hosting &amp; Afterparty</option>
+            <option value="Personal Styling">Personal Styling &amp; Wardrobe Curation</option>
+            <option value="Exclusive Travel">Exclusive Travel &amp; Private Aviation</option>
+            <option value="Custom Package">Custom Bespoke VIP Package</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="servicePriceInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Service Fee ($) *</label>
+            <input type="number" id="servicePriceInput" min="0" step="50" required placeholder="2500" class="w-full px-4 py-2.5 rounded-xl bg-noir-950 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label for="serviceDueDateInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Due Date *</label>
+            <input type="date" id="serviceDueDateInput" required class="w-full px-4 py-2.5 rounded-xl bg-noir-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label for="serviceStatusInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Status *</label>
+            <select id="serviceStatusInput" required class="w-full px-4 py-2.5 rounded-xl bg-noir-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-gold-500">
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="serviceNotesInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Service Execution Details</label>
+          <textarea id="serviceNotesInput" rows="3" placeholder="Specify venue, chauffeur details, guest count, or custom requests..." class="w-full px-4 py-2.5 rounded-xl bg-noir-950 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-500 resize-none"></textarea>
+        </div>
+
+        <p id="serviceFormError" class="hidden text-xs text-rose-400 font-medium"></p>
+
+        <div class="pt-3 flex items-center justify-end gap-3 border-t border-zinc-800">
+          <button type="button" id="cancelServiceModalBtn" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-300 hover:bg-noir-800 transition">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gold-500 hover:bg-gold-400 text-noir-950 shadow-md shadow-gold-500/20 transition">Save Service Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: CUSTOM CONFIRMATION MODAL (NO alert/confirm)     -->
+  <!-- ========================================================= -->
+  <div id="confirmModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
+    <div class="w-full max-w-md rounded-3xl bg-noir-900 border border-zinc-800 p-6 shadow-2xl">
+      <h3 id="confirmModalTitle" class="font-serif text-lg font-bold text-white">Confirm Action</h3>
+      <p id="confirmModalMessage" class="text-sm text-zinc-400 mt-2 leading-relaxed">Are you sure you want to proceed?</p>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button type="button" id="confirmCancelBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-300 hover:bg-noir-800 transition">Cancel</button>
+        <button type="button" id="confirmProceedBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC & LOCALSTORAGE PERSISTENCE              -->
+  <!-- ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const STORAGE_KEY = 'aurelia_noir_vip_portal_v1';
+
+      // Pre-populated luxury sample data
+      const DEFAULT_DATA = {
+        clients: [
+          {
+            id: 'cli_101',
+            name: 'Alexander Sterling',
+            email: 'a.sterling@sterlingholdings.co',
+            phone: '+1 (212) 555-0148',
+            tier: 'Black Card',
+            notes: 'Prefers Penthouse Suite B, Dom Pérignon P2 on arrival, discreet private entrance.',
+            joinedAt: '2026-11-14'
+          },
+          {
+            id: 'cli_102',
+            name: 'Elena Rostova',
+            email: 'elena@rostovafashion.paris',
+            phone: '+33 1 42 68 55 19',
+            tier: 'Black Card',
+            notes: 'Requires private runway preview access and dedicated chauffeur during Fashion Week.',
+            joinedAt: '2026-11-22'
+          },
+          {
+            id: 'cli_103',
+            name: 'Marcus Vance',
+            email: 'mvance@apexventures.io',
+            phone: '+1 (415) 555-0192',
+            tier: 'Gold',
+            notes: 'Hosts Friday night investor mixers; prefers curated tasting menus.',
+            joinedAt: '2026-12-01'
+          },
+          {
+            id: 'cli_104',
+            name: 'Sophia Al-Mansoor',
+            email: 'sophia@almansoorgroup.ae',
+            phone: '+971 4 555 0173',
+            tier: 'Silver',
+            notes: 'Interested in upgrading to Gold Tier; enjoys private art gallery viewings.',
+            joinedAt: '2026-12-08'
+          }
+        ],
+        services: [
+          {
+            id: 'srv_201',
+            clientId: 'cli_101',
+            serviceType: 'Private Lounge Access',
+            price: 4500,
+            dueDate: '2026-12-15',
+            status: 'In Progress',
+            notes: 'Velvet Room reserved for 8 guests with dedicated sommelier & security detail.'
+          },
+          {
+            id: 'srv_202',
+            clientId: 'cli_102',
+            serviceType: 'Personal Styling',
+            price: 3200,
+            dueDate: '2026-12-18',
+            status: 'Pending',
+            notes: 'After-hours boutique fitting with lead creative stylist and bespoke tailoring.'
+          },
+          {
+            id: 'srv_203',
+            clientId: 'cli_103',
+            serviceType: 'VIP Event Hosting',
+            price: 8500,
+            dueDate: '2026-12-10',
+            status: 'Completed',
+            notes: 'Rooftop champagne reception for 25 VIP guests with live jazz quartet.'
+          },
+          {
+            id: 'srv_204',
+            clientId: 'cli_101',
+            serviceType: 'Exclusive Travel',
+            price: 14000,
+            dueDate: '2026-12-24',
+            status: 'Pending',
+            notes: 'Helipad transfer to private chalet in St. Moritz + full concierge itinerary.'
+          }
+        ]
+      };
+
+      // Application State
+      let appState = loadState();
+      let pendingConfirmCallback = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.clients) && Array.isArray(parsed.services)) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          console.warn('LocalStorage unavailable, using in-memory state.', err);
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (err) {
+          console.warn('Unable to persist state to LocalStorage.', err);
+        }
+      }
+
+      // Utility: Escape HTML to prevent XSS
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // Utility: Format currency
+      function formatCurrency(num) {
+        return new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: 'USD',
+          maximumFractionDigits: 0
+        }).format(Number(num) || 0);
+      }
+
+      // Utility: Show Toast Notification
+      let toastTimeout = null;
+      function showToast(message) {
+        const toastBanner = document.getElementById('toastBanner');
+        const toastMessage = document.getElementById('toastMessage');
+        toastMessage.textContent = message;
+        toastBanner.classList.remove('hidden');
+        toastBanner.classList.add('flex');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBanner.classList.add('hidden');
+          toastBanner.classList.remove('flex');
+        }, 3200);
+      }
+
+      // Utility: Custom Confirmation Dialog
+      const confirmModal = document.getElementById('confirmModal');
+      const confirmModalTitle = document.getElementById('confirmModalTitle');
+      const confirmModalMessage = document.getElementById('confirmModalMessage');
+      const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+      const confirmProceedBtn = document.getElementById('confirmProceedBtn');
+
+      function openConfirmDialog(title, message, onConfirm) {
+        confirmModalTitle.textContent = title;
+        confirmModalMessage.textContent = message;
+        pendingConfirmCallback = onConfirm;
+        confirmModal.classList.remove('hidden');
+        confirmModal.classList.add('flex');
+      }
+
+      function closeConfirmDialog() {
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+        pendingConfirmCallback = null;
+      }
+
+      confirmCancelBtn.addEventListener('click', closeConfirmDialog);
+      confirmProceedBtn.addEventListener('click', () => {
+        if (typeof pendingConfirmCallback === 'function') {
+          pendingConfirmCallback();
+        }
+        closeConfirmDialog();
+      });
+
+      // Badge Helpers
+      function getTierBadgeHtml(tier) {
+        if (tier === 'Black Card') {
+          return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-zinc-950 text-gold-400 border border-gold-500/50 shadow-xs">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>Black Card
+          </span>`;
+        }
+        if (tier === 'Gold') {
+          return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Gold Tier
+          </span>`;
+        }
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-zinc-800 text-zinc-300 border border-zinc-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>Silver Tier
+        </span>`;
+      }
+
+      function getStatusBadgeHtml(status) {
+        if (status === 'Completed') {
+          return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Completed
+          </span>`;
+        }
+        if (status === 'In Progress') {
+          return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-gold-500/15 text-gold-300 border border-gold-500/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>In Progress
+          </span>`;
+        }
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Pending
+        </span>`;
+      }
+
+      // Navigation & Tab Switching
+      const navTabBtns = document.querySelectorAll('.nav-tab-btn');
+      const tabJumpBtns = document.querySelectorAll('[data-tab-jump]');
+      const pageTitle = document.getElementById('pageTitle');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+      const TAB_TITLES = {
+        overview: 'Executive Overview',
+        clients: 'VIP Client Directory',
+        services: 'Extra Services & Concierge'
+      };
+
+      function switchTab(tabKey) {
+        ['overview', 'clients', 'services'].forEach(key => {
+          const sec = document.getElementById(`tab-${key}`);
+          if (sec) {
+            sec.classList.toggle('hidden', key !== tabKey);
+          }
+        });
+
+        navTabBtns.forEach(btn => {
+          const isActive = btn.dataset.tab === tabKey;
+          if (isActive) {
+            btn.classList.add('bg-gold-500/15', 'text-gold-400', 'border-gold-500/30');
+            btn.classList.remove('text-zinc-400', 'hover:text-zinc-100', 'hover:bg-noir-800', 'border-transparent');
+          } else {
+            btn.classList.remove('bg-gold-500/15', 'text-gold-400', 'border-gold-500/30');
+            btn.classList.add('text-zinc-400', 'hover:text-zinc-100', 'hover:bg-noir-800', 'border-transparent');
+          }
+        });
+
+        pageTitle.textContent = TAB_TITLES[tabKey] || 'Executive Overview';
+        closeMobileSidebar();
+      }
+
+      navTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      tabJumpBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tabJump));
+      });
+
+      // Mobile Sidebar Controls
+      function openMobileSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        sidebarOverlay.classList.remove('hidden');
+      }
+
+      function closeMobileSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        sidebarOverlay.classList.add('hidden');
+      }
+
+      document.getElementById('mobileNavToggle').addEventListener('click', openMobileSidebar);
+      document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
+      sidebarOverlay.addEventListener('click', closeMobileSidebar);
+
+      // =========================================================
+      // RENDER FUNCTIONS
+      // =========================================================
+      function renderAll() {
+        renderStatsAndOverview();
+        renderClientsDirectory();
+        renderServicesTable();
+      }
+
+      function renderStatsAndOverview() {
+        const totalClients = appState.clients.length;
+        const blackCount = appState.clients.filter(c => c.tier === 'Black Card').length;
+        const goldCount = appState.clients.filter(c => c.tier === 'Gold').length;
+        const silverCount = appState.clients.filter(c => c.tier === 'Silver').length;
+
+        const pendingCount = appState.services.filter(s => s.status === 'Pending').length;
+        const inProgressCount = appState.services.filter(s => s.status === 'In Progress').length;
+
+        const totalRev = appState.services.reduce((sum, s) => sum + (Number(s.price) || 0), 0);
+        const completedRev = appState.services
+          .filter(s => s.status === 'Completed')
+          .reduce((sum, s) => sum + (Number(s.price) || 0), 0);
+
+        // Update Sidebar Badges
+        document.getElementById('navClientBadge').textContent = totalClients;
+        document.getElementById('navServiceBadge').textContent = appState.services.length;
+
+        // Update KPI Cards
+        document.getElementById('statActiveClients').textContent = totalClients;
+        document.getElementById('statTierBreakdown').textContent = `${blackCount} Black Card • ${goldCount} Gold • ${silverCount} Silver`;
+        document.getElementById('statPendingServices').textContent = pendingCount;
+        document.getElementById('statInProgressServices').textContent = `${inProgressCount} currently in progress`;
+        document.getElementById('statTotalRevenue').textContent = formatCurrency(totalRev);
+        document.getElementById('statCompletedRevenue').textContent = `${formatCurrency(completedRev)} realized from completed`;
+
+        // Render Overview Priority Services
+        const overviewServicesList = document.getElementById('overviewServicesList');
+        const priorityServices = [...appState.services]
+          .sort((a, b) => (a.status === 'Completed') - (b.status === 'Completed'))
+          .slice(0, 4);
+
+        if (priorityServices.length === 0) {
+          overviewServicesList.innerHTML = `<p class="text-sm text-zinc-500 py-6 text-center">No extra concierge services logged yet.</p>`;
+        } else {
+          overviewServicesList.innerHTML = priorityServices.map(srv => {
+            const client = appState.clients.find(c => c.id === srv.clientId);
+            const clientName = client ? escapeHtml(client.name) : 'Unassigned Member';
+            return `
+              <div class="p-3.5 rounded-xl bg-noir-950/80 border border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-semibold text-sm text-white">${escapeHtml(srv.serviceType)}</span>
+                    <span class="text-xs text-gold-400 font-medium">${formatCurrency(srv.price)}</span>
+                  </div>
+                  <p class="text-xs text-zinc-400 mt-0.5">For <span class="text-zinc-200 font-medium">${clientName}</span> &bull; Due ${escapeHtml(srv.dueDate)}</p>
+                </div>
+                <div class="flex items-center gap-2 self-start sm:self-center">
+                  ${getStatusBadgeHtml(srv.status)}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Render Overview Recent Clients
+        const overviewClientsList = document.getElementById('overviewClientsList');
+        const recentClients = [...appState.clients].slice(-4).reverse();
+
+        if (recentClients.length === 0) {
+          overviewClientsList.innerHTML = `<p class="text-sm text-zinc-500 py-6 text-center">No VIP clients registered yet.</p>`;
+        } else {
+          overviewClientsList.innerHTML = recentClients.map(cli => {
+            const initials = cli.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+            return `
+              <div class="p-3.5 rounded-xl bg-noir-950/80 border border-zinc-800/80 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 font-serif font-bold text-xs flex items-center justify-center shrink-0">
+                    ${escapeHtml(initials)}
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold text-white truncate">${escapeHtml(cli.name)}</p>
+                    <p class="text-xs text-zinc-400 truncate">${escapeHtml(cli.email)}</p>
+                  </div>
+                </div>
+                <div class="shrink-0">
+                  ${getTierBadgeHtml(cli.tier)}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      function renderClientsDirectory() {
+        const searchTerm = document.getElementById('clientSearchInput').value.trim().toLowerCase();
+        const tierFilter = document.getElementById('clientTierFilter').value;
+        const grid = document.getElementById('clientsGrid');
+
+        const filtered = appState.clients.filter(cli => {
+          const matchesTier = tierFilter === 'ALL' || cli.tier === tierFilter;
+          const matchesSearch =
+            cli.name.toLowerCase().includes(searchTerm) ||
+            cli.email.toLowerCase().includes(searchTerm) ||
+            cli.phone.toLowerCase().includes(searchTerm) ||
+            (cli.notes && cli.notes.toLowerCase().includes(searchTerm));
+          return matchesTier && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full p-12 rounded-2xl bg-noir-900 border border-zinc-800 text-center">
+              <p class="font-serif text-lg text-zinc-300">No matching VIP members found</p>
+              <p class="text-xs text-zinc-500 mt-1">Adjust your search criteria or onboard a new client to the directory.</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(cli => {
+          const clientServices = appState.services.filter(s => s.clientId === cli.id);
+          const totalSpent = clientServices.reduce((sum, s) => sum + (Number(s.price) || 0), 0);
+
+          return `
+            <div class="p-6 rounded-2xl bg-noir-900 border border-zinc-800/90 hover:border-gold-500/40 transition flex flex-col justify-between gap-5">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h4 class="font-serif text-lg font-bold text-white">${escapeHtml(cli.name)}</h4>
+                    <p class="text-xs text-zinc-400 mt-0.5">${escapeHtml(cli.email)}</p>
+                    <p class="text-xs text-zinc-400">${escapeHtml(cli.phone)}</p>
+                  </div>
+                  ${getTierBadgeHtml(cli.tier)}
+                </div>
+
+                <div class="mt-4 p-3 rounded-xl bg-noir-950/80 border border-zinc-800/80 text-xs text-zinc-300 leading-relaxed min-h-[3.75rem]">
+                  ${cli.notes ? escapeHtml(cli.notes) : '<span class="text-zinc-500 italic">No special preference notes recorded.</span>'}
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-xs text-zinc-400 pb-3 mb-3 border-b border-zinc-800/80">
+                  <span>Extra Services: <strong class="text-zinc-200">${clientServices.length}</strong></span>
+                  <span>Total Spend: <strong class="text-gold-400">${formatCurrency(totalSpent)}</strong></span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <button type="button" onclick="window.assignServiceToClient('${cli.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold-500/15 hover:bg-gold-500/25 text-gold-400 border border-gold-500/30 transition">
+                    + Extra Service
+                  </button>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="window.editClient('${cli.id}')" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-noir-800 transition" title="Edit Client">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    </button>
+                    <button type="button" onclick="window.deleteClient('${cli.id}')" class="p-2 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-rose-950/40 transition" title="Delete Client">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderServicesTable() {
+        const searchTerm = document.getElementById('serviceSearchInput').value.trim().toLowerCase();
+        const statusFilter = document.getElementById('serviceStatusFilter').value;
+        const tbody = document.getElementById('servicesTableBody');
+
+        const filtered = appState.services.filter(srv => {
+          const client = appState.clients.find(c => c.id === srv.clientId);
+          const clientName = client ? client.name.toLowerCase() : '';
+          const matchesStatus = statusFilter === 'ALL' || srv.status === statusFilter;
+          const matchesSearch =
+            clientName.includes(searchTerm) ||
+            srv.serviceType.toLowerCase().includes(searchTerm) ||
+            (srv.notes && srv.notes.toLowerCase().includes(searchTerm));
+          return matchesStatus && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6" class="py-10 px-5 text-center text-zinc-400 text-sm">
+                No extra concierge services match your filter. Click <strong>+ Log Extra Service</strong> to assign one.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(srv => {
+          const client = appState.clients.find(c => c.id === srv.clientId);
+          const clientName = client ? escapeHtml(client.name) : 'Former Member';
+          const clientTier = client ? client.tier : 'Silver';
+
+          return `
+            <tr class="hover:bg-noir-850/70 transition">
+              <td class="py-4 px-5">
+                <div class="font-semibold text-white">${clientName}</div>
+                <div class="mt-1">${getTierBadgeHtml(clientTier)}</div>
+              </td>
+              <td class="py-4 px-5 max-w-xs">
+                <div class="font-semibold text-gold-300">${escapeHtml(srv.serviceType)}</div>
+                <p class="text-xs text-zinc-400 mt-0.5 line-clamp-2">${escapeHtml(srv.notes || 'Standard VIP protocol')}</p>
+              </td>
+              <td class="py-4 px-5 text-xs text-zinc-300 whitespace-nowrap">
+                ${escapeHtml(srv.dueDate)}
+              </td>
+              <td class="py-4 px-5 font-semibold text-white whitespace-nowrap">
+                ${formatCurrency(srv.price)}
+              </td>
+              <td class="py-4 px-5 whitespace-nowrap">
+                <select
+                  aria-label="Change service status"
+                  onchange="window.quickUpdateServiceStatus('${srv.id}', this.value)"
+                  class="px-2.5 py-1.5 rounded-xl bg-noir-950 border border-zinc-700/80 text-xs font-medium text-zinc-200 focus:outline-none focus:border-gold-500"
+                >
+                  <option value="Pending" ${srv.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                  <option value="In Progress" ${srv.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                  <option value="Completed" ${srv.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                </select>
+              </td>
+              <td class="py-4 px-5 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1.5">
+                  <button type="button" onclick="window.editService('${srv.id}')" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-noir-800 transition" title="Edit Service">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                  </button>
+                  <button type="button" onclick="window.deleteService('${srv.id}')" class="p-2 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-rose-950/40 transition" title="Delete Service">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // =========================================================
+      // CLIENT CRUD OPERATIONS & MODAL
+      // =========================================================
+      const clientModal = document.getElementById('clientModal');
+      const clientForm = document.getElementById('clientForm');
+      const clientFormError = document.getElementById('clientFormError');
+
+      function openClientModal(client = null) {
+        clientFormError.classList.add('hidden');
+        if (client) {
+          document.getElementById('clientModalTitle').textContent = 'Edit VIP Client Profile';
+          document.getElementById('clientIdField').value = client.id;
+          document.getElementById('clientNameInput').value = client.name;
+          document.getElementById('clientEmailInput').value = client.email;
+          document.getElementById('clientPhoneInput').value = client.phone;
+          document.getElementById('clientTierInput').value = client.tier;
+          document.getElementById('clientNotesInput').value = client.notes || '';
+        } else {
+          document.getElementById('clientModalTitle').textContent = 'Add New VIP Client';
+          clientForm.reset();
+          document.getElementById('clientIdField').value = '';
+        }
+        clientModal.classList.remove('hidden');
+        clientModal.classList.add('flex');
+      }
+
+      function closeClientModal() {
+        clientModal.classList.add('hidden');
+        clientModal.classList.remove('flex');
+      }
+
+      document.getElementById('quickAddClientBtn').addEventListener('click', () => openClientModal());
+      document.getElementById('directoryAddClientBtn').addEventListener('click', () => openClientModal());
+      document.getElementById('closeClientModalBtn').addEventListener('click', closeClientModal);
+      document.getElementById('cancelClientModalBtn').addEventListener('click', closeClientModal);
+
+      clientForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('clientIdField').value.trim();
+        const name = document.getElementById('clientNameInput').value.trim();
+        const email = document.getElementById('clientEmailInput').value.trim();
+        const phone = document.getElementById('clientPhoneInput').value.trim();
+        const tier = document.getElementById('clientTierInput').value;
+        const notes = document.getElementById('clientNotesInput').value.trim();
+
+        if (name.length < 2 || !email.includes('@') || phone.length < 5) {
+          clientFormError.textContent = 'Please provide a valid full name, email address, and direct phone number.';
+          clientFormError.classList.remove('hidden');
+          return;
+        }
+
+        if (id) {
+          const idx = appState.clients.findIndex(c => c.id === id);
+          if (idx !== -1) {
+            appState.clients[idx] = { ...appState.clients[idx], name, email, phone, tier, notes };
+            showToast(`Updated VIP profile for ${name}.`);
+          }
+        } else {
+          const newClient = {
+            id: 'cli_' + Date.now(),
+            name,
+            email,
+            phone,
+            tier,
+            notes,
+            joinedAt: new Date().toISOString().split('T')[0]
+          };
+          appState.clients.push(newClient);
+          showToast(`${name} admitted to ${tier}.`);
+        }
+
+        saveState();
+        renderAll();
+        closeClientModal();
+      });
+
+      window.editClient = function(clientId) {
+        const cli = appState.clients.find(c => c.id === clientId);
+        if (cli) openClientModal(cli);
+      };
+
+      window.deleteClient = function(clientId) {
+        const cli = appState.clients.find(c => c.id === clientId);
+        if (!cli) return;
+
+        openConfirmDialog(
+          'Remove VIP Client',
+          `Remove ${cli.name} from the VIP directory? Any extra services assigned to this member will remain in historical records unless deleted.`,
+          () => {
+            appState.clients = appState.clients.filter(c => c.id !== clientId);
+            saveState();
+            renderAll();
+            showToast(`Removed ${cli.name} from directory.`);
+          }
+        );
+      };
+
+      // =========================================================
+      // EXTRA SERVICES CRUD OPERATIONS & MODAL
+      // =========================================================
+      const serviceModal = document.getElementById('serviceModal');
+      const serviceForm = document.getElementById('serviceForm');
+      const serviceFormError = document.getElementById('serviceFormError');
+      const serviceClientSelect = document.getElementById('serviceClientSelect');
+
+      function populateClientDropdown(preselectClientId = '') {
+        if (appState.clients.length === 0) {
+          serviceClientSelect.innerHTML = `<option value="">No VIP clients available — add a client first</option>`;
+          return;
+        }
+        serviceClientSelect.innerHTML = appState.clients
+          .map(c => `<option value="${c.id}" ${c.id === preselectClientId ? 'selected' : ''}>${escapeHtml(c.name)} (${escapeHtml(c.tier)})</option>`)
+          .join('');
+      }
+
+      function openServiceModal(service = null, preselectClientId = '') {
+        serviceFormError.classList.add('hidden');
+        populateClientDropdown(service ? service.clientId : preselectClientId);
+
+        if (service) {
+          document.getElementById('serviceModalTitle').textContent = 'Edit Extra Service Request';
+          document.getElementById('serviceIdField').value = service.id;
+          document.getElementById('serviceTypeInput').value = service.serviceType;
+          document.getElementById('servicePriceInput').value = service.price;
+          document.getElementById('serviceDueDateInput').value = service.dueDate;
+          document.getElementById('serviceStatusInput').value = service.status;
+          document.getElementById('serviceNotesInput').value = service.notes || '';
+        } else {
+          document.getElementById('serviceModalTitle').textContent = 'Assign Extra Concierge Service';
+          serviceForm.reset();
+          populateClientDropdown(preselectClientId);
+          document.getElementById('serviceIdField').value = '';
+          document.getElementById('serviceDueDateInput').value = new Date().toISOString().split('T')[0];
+        }
+
+        serviceModal.classList.remove('hidden');
+        serviceModal.classList.add('flex');
+      }
+
+      function closeServiceModal() {
+        serviceModal.classList.add('hidden');
+        serviceModal.classList.remove('flex');
+      }
+
+      document.getElementById('quickAddServiceBtn').addEventListener('click', () => openServiceModal());
+      document.getElementById('managerAddServiceBtn').addEventListener('click', () => openServiceModal());
+      document.getElementById('closeServiceModalBtn').addEventListener('click', closeServiceModal);
+      document.getElementById('cancelServiceModalBtn').addEventListener('click', closeServiceModal);
+
+      window.assignServiceToClient = function(clientId) {
+        openServiceModal(null, clientId);
+      };
+
+      serviceForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('serviceIdField').value.trim();
+        const clientId = serviceClientSelect.value;
+        const serviceType = document.getElementById('serviceTypeInput').value;
+        const price = Number(document.getElementById('servicePriceInput').value);
+        const dueDate = document.getElementById('serviceDueDateInput').value;
+        const status = document.getElementById('serviceStatusInput').value;
+        const notes = document.getElementById('serviceNotesInput').value.trim();
+
+        if (!clientId) {
+          serviceFormError.textContent = 'Please add and select a VIP client before assigning an extra service.';
+          serviceFormError.classList.remove('hidden');
+          return;
+        }
+
+        if (isNaN(price) || price < 0 || !dueDate) {
+          serviceFormError.textContent = 'Please enter a valid fee amount and target due date.';
+          serviceFormError.classList.remove('hidden');
+          return;
+        }
+
+        if (id) {
+          const idx = appState.services.findIndex(s => s.id === id);
+          if (idx !== -1) {
+            appState.services[idx] = { ...appState.services[idx], clientId, serviceType, price, dueDate, status, notes };
+            showToast(`Updated ${serviceType} request.`);
+          }
+        } else {
+          appState.services.unshift({
+            id: 'srv_' + Date.now(),
+            clientId,
+            serviceType,
+            price,
+            dueDate,
+            status,
+            notes
+          });
+          showToast(`Assigned ${serviceType} to VIP member.`);
+        }
+
+        saveState();
+        renderAll();
+        closeServiceModal();
+      });
+
+      window.editService = function(serviceId) {
+        const srv = appState.services.find(s => s.id === serviceId);
+        if (srv) openServiceModal(srv);
+      };
+
+      window.quickUpdateServiceStatus = function(serviceId, newStatus) {
+        const srv = appState.services.find(s => s.id === serviceId);
+        if (srv) {
+          srv.status = newStatus;
+          saveState();
+          renderAll();
+          showToast(`Status set to "${newStatus}".`);
+        }
+      };
+
+      window.deleteService = function(serviceId) {
+        const srv = appState.services.find(s => s.id === serviceId);
+        if (!srv) return;
+
+        openConfirmDialog(
+          'Delete Concierge Service',
+          `Delete the "${srv.serviceType}" request (${formatCurrency(srv.price)})? This action cannot be undone.`,
+          () => {
+            appState.services = appState.services.filter(s => s.id !== serviceId);
+            saveState();
+            renderAll();
+            showToast('Service request deleted.');
+          }
+        );
+      };
+
+      // =========================================================
+      // SEARCH, FILTERS, EXPORT JSON & RESET SAMPLE DATA
+      // =========================================================
+      document.getElementById('clientSearchInput').addEventListener('input', renderClientsDirectory);
+      document.getElementById('clientTierFilter').addEventListener('change', renderClientsDirectory);
+      document.getElementById('serviceSearchInput').addEventListener('input', renderServicesTable);
+      document.getElementById('serviceStatusFilter').addEventListener('change', renderServicesTable);
+
+      // Export JSON Backup
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const dataStr = JSON.stringify(appState, null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `aurelia-noir-vip-backup-${new Date().toISOString().split('T')[0]}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported VIP portal JSON backup.');
+      });
+
+      // Reset to Sample Data
+      document.getElementById('openResetModalBtn').addEventListener('click', () => {
+        openConfirmDialog(
+          'Reset Portal to Sample Data',
+          'This will replace your current clients and extra services with the default luxury sample dataset. Do you wish to proceed?',
+          () => {
+            appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            saveState();
+            renderAll();
+            showToast('Portal restored to default sample dataset.');
+          }
+        );
+      });
+
+      // Initial Render
+      renderAll();
+    });
+  </script>
+</body>
+</html>
